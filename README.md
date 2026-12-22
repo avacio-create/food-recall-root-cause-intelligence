@@ -263,6 +263,48 @@ predict_reach(
 
 ---
 
+## Model checks
+
+- **Tuning:** 5-fold cross-validation with grid search for Logistic Regression and Random Forest (CV PR-AUC 0.47 to 0.49).
+- **Significance (bootstrap, time split):** the ensemble gains 0.144 PR-AUC over the text-only baseline (95% CI 0.101 to 0.188) and 0.025 over the best single model (0.002 to 0.045).
+- **Accuracy:** 0.814 for the ensemble, against 0.812 for always answering "not nationwide".
+- **NLP:** Logistic Regression weights show which words point to local or nationwide recalls, and cosine similarity finds similar past recalls.
+- **Saved models:** the notebook exports the trained models with joblib and Keras.
+
+---
+
+## Modeling charts
+
+### Events by number of products
+
+![Events by number of products](Results/10_project_review_chart1.png)
+
+### What relates to nationwide reach
+
+![What relates to nationwide reach](Results/12_statistics_chart1.png)
+
+### Precision-recall and ROC curves
+
+![Precision-recall and ROC curves](Results/14_evaluation_chart1.png)
+
+### Neural network training curves
+
+![Neural network training curves](Results/15_deep_learning_chart1.png)
+
+### Words and features behind predictions
+
+![Words and features behind predictions](Results/17_nlp_chart1.png)
+
+### Model comparison with confidence intervals
+
+![Model comparison with confidence intervals](Results/18_integration_chart1.png)
+
+### Risk bands
+
+![Risk bands](Results/18_integration_chart2.png)
+
+---
+
 ## Recommendations
 
 1. **Strengthen allergen and Listeria controls.** Undeclared allergens and Listeria together account for 57.4% of recalls. Label-to-formula checks, allergen changeover cleaning and environmental monitoring of ready-to-eat lines are the most direct controls for these causes.
