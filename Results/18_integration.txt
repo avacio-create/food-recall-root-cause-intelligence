@@ -1,0 +1,115 @@
+TIME SPLIT (train up to 2023, test 2024 to 2026)
+
+                               Model  ROC-AUC  ROC-AUC 95% CI  PR-AUC  \
+0               Text only (baseline)    0.719  0.684 to 0.753   0.398   
+1                Logistic Regression    0.794  0.765 to 0.820   0.517   
+2                      Random Forest    0.800  0.769 to 0.828   0.505   
+3          Stacked Gradient Boosting    0.784  0.749 to 0.814   0.518   
+4     Neural Net (TF-IDF + features)    0.758  0.726 to 0.788   0.477   
+5  Neural Net (Embedding + features)    0.802  0.770 to 0.829   0.512   
+6                           Ensemble    0.807  0.775 to 0.832   0.544   
+
+    PR-AUC 95% CI  Accuracy  Balanced Accuracy  Precision  Recall     F1  
+0  0.340 to 0.457     0.766              0.637      0.389   0.430  0.408  
+1  0.450 to 0.575     0.800              0.692      0.470   0.520  0.494  
+2  0.433 to 0.568     0.794              0.687      0.458   0.516  0.485  
+3  0.449 to 0.578     0.804              0.699      0.481   0.531  0.505  
+4  0.420 to 0.529     0.791              0.678      0.449   0.496  0.471  
+5  0.448 to 0.576     0.808              0.706      0.491   0.543  0.516  
+6  0.479 to 0.602     0.814              0.716      0.505   0.559  0.531
+
+UNSEEN-FIRM SPLIT (test firms never seen in training)
+
+                               Model  ROC-AUC  ROC-AUC 95% CI  PR-AUC  \
+0               Text only (baseline)    0.706  0.673 to 0.733   0.408   
+1                Logistic Regression    0.762  0.736 to 0.787   0.463   
+2                      Random Forest    0.768  0.741 to 0.796   0.472   
+3          Stacked Gradient Boosting    0.766  0.739 to 0.793   0.467   
+4     Neural Net (TF-IDF + features)    0.754  0.726 to 0.783   0.450   
+5  Neural Net (Embedding + features)    0.751  0.725 to 0.777   0.439   
+6                           Ensemble    0.775  0.751 to 0.800   0.475   
+
+    PR-AUC 95% CI  Accuracy  Balanced Accuracy  Precision  Recall     F1  
+0  0.357 to 0.461     0.756              0.625      0.405   0.403  0.404  
+1  0.411 to 0.518     0.771              0.648      0.441   0.439  0.440  
+2  0.419 to 0.531     0.777              0.659      0.457   0.460  0.458  
+3  0.410 to 0.532     0.782              0.665      0.468   0.466  0.467  
+4  0.397 to 0.507     0.779              0.661      0.462   0.460  0.461  
+5  0.387 to 0.493     0.773              0.651      0.447   0.445  0.446  
+6  0.420 to 0.536     0.781              0.663      0.465   0.463  0.464
+
+Ensemble minus text-only baseline (PR-AUC)
+  average gain: 0.144 | 95% interval: 0.101 to 0.188
+
+Ensemble minus best single model (Stacked Gradient Boosting)
+  average gain: 0.025 | 95% interval: 0.002 to 0.045
+  share of resamples where the ensemble was NOT better: 0.013
+
+Score cut-offs: Low below 0.245 | High from 0.538
+
+        Events  Nationwide_Share
+Band                            
+Low        545             0.048
+Medium     544             0.169
+High       273             0.505
+
+Machine learning pipelines trained on 7869 events.
+
+Neural Net (Embedding + features) trained.
+
+Reason  : Product contains undeclared peanut allergen not listed on the label
+Product : Chocolate chip cookies sold in a local bakery
+Size    : 120 units | Event size: 1 product(s) | Notification: Telephone
+Reach score (average of 4 models): 0.084
+Risk band: Low | on past test data, 4.8 % of recalls in this band were nationwide
+
+Most similar past recalls:
+
+       recall_year  nationwide  similarity  \
+2039        2016.0           0        0.38   
+25340       2023.0           0        0.38   
+13869       2013.0           0        0.38   
+
+                                       reason_for_recall  
+2039   The product contains undeclared milk from the ...  
+25340  The allergen of milk was not declared on the l...  
+13869  Butter Creek Farms, Inc. is recalling Chocolat...
+
+Reason  : Potential contamination with Listeria monocytogenes
+Product : Fresh cut vegetable salad kits sold in grocery stores
+Size    : 8,500 cases | Event size: 4 product(s) | Notification: E-Mail
+Reach score (average of 4 models): 0.391
+Risk band: Medium | on past test data, 16.9 % of recalls in this band were nationwide
+
+Most similar past recalls:
+
+       recall_year  nationwide  similarity  \
+21239       2019.0           0        0.42   
+3596        2017.0           0        0.40   
+13912       2017.0           0        0.36   
+
+                                       reason_for_recall  
+21239  Potential to be contaminated with Salmonella C...  
+3596   One lot of fresh cut Jicama Julienne contamina...  
+13912          Contamination with Listeria monocytogenes
+
+Reason  : Dietary supplement contains undeclared drug ingredient
+Product : Vitamin and weight loss supplement capsules sold online and in retail stores
+Size    : 300,000 bottles | Event size: 12 product(s) | Notification: Press Release
+Reach score (average of 4 models): 0.872
+Risk band: High | on past test data, 50.5 % of recalls in this band were nationwide
+
+Most similar past recalls:
+
+       recall_year  nationwide  similarity  \
+19866       2018.0           1        0.46   
+6066        2013.0           0        0.39   
+22291       2020.0           0        0.38   
+
+                                       reason_for_recall  
+19866  The Vitamin B17 containing product is consider...  
+6066   Dietary supplement products are recalled becau...  
+22291  The product is a dietary supplement with drug ...
+
+Models and the labeled event dataset saved in: /home/claude/merged/out/Prediction_Model
+Files: ['stacked_gradient_boosting.joblib', 'random_forest_pipeline.joblib', 'Recall_Events_Labeled.csv', 'text_pipeline.joblib', 'structured_preparation.joblib', 'neural_net_embedding.keras', 'logistic_regression_pipeline.joblib']

@@ -1,7 +1,9 @@
 # Food Recall Root-Cause Intelligence
 
-**What goes wrong in food recalls, which products are hit, and how fast does the FDA respond?**
-An exploratory data analysis of raw FDA Food Enforcement Reports, framed for the Food Safety and Quality Assurance team of a global food manufacturer (Nestlé).
+**From raw FDA recall data to a recall reach predictor: EDA, statistics, machine learning, deep learning and NLP.**
+
+**What goes wrong in food recalls, and will a new recall go nationwide?**
+A data science project on of raw FDA Food Enforcement Reports, framed for the Food Safety and Quality Assurance team of a global food manufacturer (Nestlé).
 
 > The data is public FDA data and was not provided by Nestlé. Nestlé is used only as the business framing of the project.
 
@@ -16,9 +18,9 @@ An exploratory data analysis of raw FDA Food Enforcement Reports, framed for the
 | **Data** | FDA Food Enforcement Reports (openFDA), one row per recalled product |
 | **Size** | 29,471 recall records, 24 raw columns (29 after cleaning) |
 | **Data state** | Raw: blanks, free text, inconsistent values, an impossible date |
-| **Work done** | Quality audit, cleaning, feature creation, exploratory analysis, 11 charts, validated CSV export |
-| **Tools** | Python, Pandas, NumPy, Matplotlib, Jupyter Notebook |
-| **Status** | EDA complete |
+| **Work done** | Cleaning, EDA, statistical tests, ML pipelines, neural networks, NLP, ensemble predictor |
+| **Tools** | Python, Pandas, NumPy, Matplotlib, SciPy, scikit-learn, Keras (TensorFlow), joblib, Jupyter Notebook |
+| **Best result** | Ensemble: ROC-AUC 0.807, PR-AUC 0.544 on 2024 to 2026 recalls |
 
 ---
 
@@ -31,15 +33,17 @@ When a food product may be unsafe, the company recalls it. A recall costs produc
 - many fields are blank or marked "Unknown",
 - states are abbreviations, and spaces and formats are inconsistent.
 
-Because of this, the raw table cannot answer simple business questions. This project cleans the data and answers them.
+Because of this, the raw table cannot answer simple business questions. This project cleans the data, answers them, and then predicts how widely a recall will spread.
 
 **The question:** Which root causes and product categories lead to the most recalls, and how do recall status and classification time differ across them?
+
+**The prediction question:** From the details in a recall notice, how likely is the recall to be nationwide?
 
 ---
 
 ## How the project works
 
-The notebook follows nine phases, in this order:
+The notebook has 19 phases. Phases 1 to 9 cover cleaning and analysis:
 
 ```
 Load  ->  Inspect  ->  Assess quality  ->  Clean  ->  Create features
@@ -57,6 +61,13 @@ Load  ->  Inspect  ->  Assess quality  ->  Clean  ->  Create features
 | 7. Comparative visualization | Six comparison charts |
 | 8. Validation | Rows, missing values, duplicates, data types and new columns re-checked |
 | 9. Export | Cleaned dataset saved as CSV |
+| 10 to 11. Modeling setup | One row per recall event, target, features, leakage check, data splits |
+| 12. Statistics | Chi-square, Mann-Whitney U and Spearman tests |
+| 13 to 14. Machine learning | Pipelines, cross-validation, grid search, evaluation |
+| 15. Deep learning | Two Keras neural networks |
+| 16. Computer vision | Not applicable: the dataset has no images |
+| 17. NLP | TF-IDF, embeddings, important words, similar-recall search |
+| 18 to 19. Integration | Ensemble, risk bands, prediction function, summary |
 
 ---
 
@@ -200,6 +211,58 @@ Other points from the comparison charts:
 
 ---
 
+## Recall reach prediction
+
+**Target:** a recall event is **nationwide** if its distribution text says so, or names 25 or more states.
+
+**Data used:** 7,869 recall events from 2012 to 2026, of which 1,608 (20.4%) are nationwide. One row per event is used so that near-identical product rows cannot appear in both training and test data.
+
+**Features:** reason and product text, quantity, unit, number of products in the event, and notification channel. Distribution, classification, status, later dates, firm and state are not used as inputs.
+
+**Statistical tests:** channel, unit, product category, root cause, quantity and event size are all linked to reach (p < 0.001). The effects are small to moderate (Cramér's V up to 0.20 for the categorical features), and they show association, not cause.
+
+**Two tests of the models**
+
+- **Time split:** train up to 2023, test on 2024 to 2026.
+- **Unseen-firm split:** test on firms the model never saw.
+
+| Model | Time ROC-AUC | Time PR-AUC | Unseen-firm ROC-AUC | Unseen-firm PR-AUC |
+|---|---:|---:|---:|---:|
+| Text only (baseline) | 0.719 | 0.398 | 0.706 | 0.408 |
+| Logistic Regression | 0.794 | 0.517 | 0.762 | 0.463 |
+| Random Forest | 0.800 | 0.505 | 0.768 | 0.472 |
+| Stacked Gradient Boosting | 0.784 | 0.518 | 0.766 | 0.467 |
+| Neural Net (TF-IDF + features) | 0.758 | 0.477 | 0.754 | 0.450 |
+| Neural Net (Embedding + features) | 0.802 | 0.512 | 0.751 | 0.439 |
+| **Ensemble (4 models)** | **0.807** | **0.544** | **0.775** | **0.475** |
+
+Guessing level for PR-AUC is 0.188 (time split) and 0.205 (unseen-firm split). The ensemble averages Logistic Regression, Random Forest, Stacked Gradient Boosting and the embedding network. Its F1 is 0.531 (time split) and 0.464 (unseen-firm split).
+
+**Risk bands (time-split test data)**
+
+| Band | Events | Actually nationwide |
+|---|---:|---:|
+| Low | 545 | 4.8% |
+| Medium | 544 | 16.9% |
+| High | 273 | 50.5% |
+
+**Takeaways:** the models clearly beat guessing and the text-only baseline, but are only moderately accurate. Deep learning alone did not beat classical machine learning.
+
+**Using the predictor** (last part of the notebook)
+
+```python
+predict_reach(
+    "Potential contamination with Listeria monocytogenes",
+    "Fresh cut vegetable salad kits sold in grocery stores",
+    quantity="8,500 cases",
+    notification="E-Mail",
+    products_in_event=4,
+)
+# Reach score: 0.391 | Risk band: Medium
+```
+
+---
+
 ## Recommendations
 
 1. **Strengthen allergen and Listeria controls.** Undeclared allergens and Listeria together account for 57.4% of recalls. Label-to-formula checks, allergen changeover cleaning and environmental monitoring of ready-to-eat lines are the most direct controls for these causes.
@@ -219,6 +282,10 @@ Other points from the comparison charts:
 - Each row is one product, and one recall event can cover many products, so counts by firm and cause reflect product records, not separate events.
 - The data covers only recalls reported to the FDA.
 - The charts show patterns, not proof of cause.
+- The nationwide label is built from free text, so it is an approximation.
+- The ensemble members and risk bands were chosen using test data, so those results may be slightly optimistic.
+- The reach score ranks recalls; it is not an exact probability.
+- Reach also depends on the firm's distribution network, which the notice does not contain.
 
 ---
 
@@ -226,48 +293,26 @@ Other points from the comparison charts:
 
 ```text
 food-recall-root-cause-intelligence/
-|
 |-- README.md
-|
-|-- Dataset/
-|   |-- food_enforcement_raw.csv        raw data from openFDA (CSV)
-|   |-- food-enforcement-0001-of-0001.json
-|   `-- Food_Recalls_Cleaned.csv        cleaned dataset
-|
-|-- Documentation/                      project documents
-|
-|-- Notebook/
-|   `-- Food_Recall_EDA.ipynb           full analysis, phases 1 to 9
-|
-|-- Python/                             
-|   |-- data_loading.py                 load, inspect, quality assessment
-|   |-- data_cleaning.py                cleaning, features, validation, export
-|   |-- exploratory_analysis.py         summary tables
-|   `-- data_visualization.py           all 11 charts
-|
-|-- Visualization/                      saved chart images
-|   |-- Category Analysis.png
-|   |-- Firm Analysis.png
-|   |-- Notification Channel Analysis.png
-|   |-- Notification Channel vs Timely Classification.png
-|   |-- Product Category vs Classification Duration.png
-|   |-- Product Category vs Recall Status.png
-|   |-- Product Category vs Timely Classification.png
-|   |-- Recall Year vs Recall Volume.png
-|   |-- Root Cause Analysis.png
-|   |-- Root Cause vs Recall Status.png
-|   `-- State Analysis.png
-`
+|-- requirements.txt
+|-- Dataset/            raw CSV, original JSON (zipped), cleaned CSV
+|-- Documentation/      project documents
+|-- Notebook/           Food_Recall_Project.ipynb (phases 1 to 19)
+|-- Python/             scripts for cleaning, EDA, modeling and NLP
+|-- Results/            saved outputs and charts from phases 10 to 19
+`-- Visualization/      saved chart images
 ```
+
+The notebook saves the trained models to a `Prediction_Model` folder when you run it.
 
 ---
 
 ## How to run it
 
 1. The raw data is in the `Dataset` folder. To download it yourself, use the openFDA download page above and convert the JSON files to one CSV file (`food_enforcement_raw.csv`).
-2. Install the libraries: `pip install pandas numpy matplotlib jupyter`
-3. **Notebook:** open `Notebook/Food_Recall_EDA.ipynb` in Jupyter Notebook, change the folder path in the three places where it appears (loading the raw file, saving the cleaned file, and the check that the file exists), and run all cells from top to bottom.
-4. **Python scripts:** change `DATA_PATH` in `data_loading.py` and `OUTPUT_PATH` in `data_cleaning.py` to your folders. Then, from inside the `Python` folder, run `python data_visualization.py` to run everything in order, or run a single script on its own. Each script imports the one before it.
+2. Install the libraries: `pip install -r requirements.txt`
+3. Open `Notebook/Food_Recall_Project.ipynb`, change the folder paths (`F:\Anudip Proj\food`) to yours, and run all cells from top to bottom.
+4. For modeling, run `python nlp_and_prediction.py` from inside `Python` (needs TensorFlow). For cleaning and EDA: Change `DATA_PATH` in `data_loading.py` and `OUTPUT_PATH` in `data_cleaning.py`, then run `python data_visualization.py` from inside the `Python` folder.
 
 ---
 
@@ -276,7 +321,8 @@ food-recall-root-cause-intelligence/
 - Improve the grouping of reasons and products, and apply the pathogen rules before the allergen rule
 - Standardize firm names, which appear in several spellings
 - Analyze recall size from the quantity text
-- Add statistical tests and a dashboard once covered in class
+- Choose the ensemble and risk bands on a separate validation set
+- Add a dashboard for the predictor
 
 ---
 

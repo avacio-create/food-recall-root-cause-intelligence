@@ -1,0 +1,15 @@
+Query: Listeria monocytogenes contamination found in fresh cheese and dairy products
+
+       recall_year  nationwide  similarity  \
+13839       2017.0           1        0.52   
+12623       2016.0           0        0.46   
+8622        2024.0           0        0.41   
+20587       2019.0           1        0.40   
+26233       2023.0           0        0.40   
+
+                                     reason_for_recall  
+13839             Listeria monocytogenes contamination  
+12623  Potential Listeria monocytogenes contamination.  
+8622             Listeria monocytogenes contamination.  
+20587  Potential Listeria monocytogenes contamination.  
+26233  cheese contaminated with Listeria monocytogenes

@@ -1,0 +1,57 @@
+Nationwide events: 1608
+Not nationwide events: 6261
+Nationwide share (%): 20.4
+
+Examples labeled NATIONWIDE (1):
+
+- Nationwide throughout the US and Canada
+- Products were distributed to the following states: AL, AR, CA, CT, DE, FL, GA, IA, IL, IN, KS, KY, MA, MD, MI,
+- United states and Canada, Mexico and Peru.
+- U.S. distribution to the following:  Distributor- IL  Retail- MN, OK, ND, WI, IA, KS, CA, IL, MD, TN, IA, NM, 
+- Nationwide
+- nationwide
+
+Examples labeled NOT nationwide (0):
+
+- Retail locations throughout the Midwest
+- Distributed to retail stores in PA, FL, GA, TN,  VA and MD
+- GA, NJ, CA, MD, MI, IL, WA, AZ, UT, FL, CO, TX, MN
+- distributed in OR and WA
+- PA
+- The product was distributed only to two consignees in the state of Ohio.
+
+Said nationwide in the text: 1200
+Named 25 or more states (without saying nationwide): 408
+
+Notification channels kept: ['Two or more of the follow', 'E-Mail', 'Letter', 'Telephone', 'Press Release', 'Visit', 'Other']
+
+                                            recall_text  quantity  \
+9475  incorrectly placed ingredient label for non-di...     710.0   
+5530  atico international usa, inc.  is recalling ro...   22068.0   
+9918  dr pepper/seven up, inc. has initiated a recal...    1791.0   
+9111  daaks international is recalling fenugreek bec...     388.0   
+9092  on 02/17/2012 sunshine peanut company initiate...     846.0   
+
+      log_quantity   unit  log_products    channel  nationwide  
+9475      6.566672  cases      0.693147  Telephone           0  
+5530     10.001929  other      0.693147  Telephone           0  
+9918      7.491088  cases      0.693147      Visit           0  
+9111      5.963579  cases      0.693147     Letter           0  
+9092      6.741701  other      1.945910     Letter           0
+
+nationwide -> events containing it: 2 | nationwide share among them: 0.0
+distributed -> events containing it: 1127 | nationwide share among them: 0.22
+states -> events containing it: 81 | nationwide share among them: 0.26
+shipped -> events containing it: 65 | nationwide share among them: 0.22
+retail -> events containing it: 350 | nationwide share among them: 0.21
+
+Overall nationwide share: 0.2
+
+TIME SPLIT
+Training events: 6507 | nationwide share: 0.208
+Test events: 1362 | nationwide share: 0.188
+
+UNSEEN-FIRM SPLIT
+Training events: 6238 | nationwide share: 0.204
+Test events: 1631 | nationwide share: 0.205
+Firms in both train and test: 0

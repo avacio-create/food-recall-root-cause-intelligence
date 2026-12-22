@@ -1,0 +1,10 @@
+channel | chi-square: 152.5 | p-value: 2.2462357868265687e-30 | Cramer's V: 0.139
+unit | chi-square: 135.2 | p-value: 1.0308722684325473e-26 | Cramer's V: 0.131
+product_category | chi-square: 314.0 | p-value: 1.6722885604475204e-61 | Cramer's V: 0.2
+root_cause | chi-square: 67.2 | p-value: 5.317003001310009e-11 | Cramer's V: 0.092
+
+log_quantity | median nationwide: 8.41 | median not nationwide: 6.22 | p-value: 5.187527185377553e-126
+log_products | median nationwide: 0.69 | median not nationwide: 0.69 | p-value: 3.5030379010725786e-21
+
+
+Spearman correlation between recall quantity and number of states named: 0.077 | p-value: 2.0160609177769955e-11

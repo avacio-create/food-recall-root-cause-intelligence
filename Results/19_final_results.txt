@@ -1,0 +1,17 @@
+DATA
+  Cleaned recall rows: 29471 | recall events used for prediction: 7869 (2012 to 2026)
+  Nationwide events: 1608 ( 20.4 % )
+
+TIME SPLIT (train up to 2023, test 2024 to 2026)
+  Guessing level (PR-AUC): 0.188 | always-no accuracy: 0.812
+  Text-only baseline : ROC-AUC 0.719 | PR-AUC 0.398 | F1 0.408
+  Final ensemble     : ROC-AUC 0.807 | PR-AUC 0.544 | F1 0.531 | Accuracy 0.814
+
+UNSEEN-FIRM SPLIT (firms the model never saw)
+  Guessing level (PR-AUC): 0.205
+  Text-only baseline : ROC-AUC 0.706 | PR-AUC 0.408 | F1 0.404
+  Final ensemble     : ROC-AUC 0.775 | PR-AUC 0.475 | F1 0.464
+
+RISK BANDS (test data)
+  Share nationwide in the High band: 50.5 %
+  Share nationwide in the Low band : 4.8 %

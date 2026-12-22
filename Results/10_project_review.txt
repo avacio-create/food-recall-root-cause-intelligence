@@ -1,0 +1,85 @@
+Cleaned dataset loaded successfully.
+Dataset Shape: (29471, 29)
+
+Total recall records: 29471
+Distinct recall events: 7898
+
+Class I share (%): 44.0
+Median days to FDA classification: 38.0
+Recalls still ongoing: 1066
+
+Top 5 root causes:
+root_cause
+Undeclared Allergen     9531
+Listeria                7397
+Other / Unclassified    3211
+Salmonella              2969
+Foreign Material        2387
+Name: count, dtype: int64
+
+Top 5 product categories:
+product_category
+Other Food         7155
+Dairy & Eggs       6005
+Seafood            4163
+Fresh Produce      3598
+Bakery & Cereal    2814
+Name: count, dtype: int64
+
+Recalls per year (first rows):
+recall_year
+2008.0      37
+2009.0      19
+2010.0       3
+2011.0      57
+2012.0    2151
+2013.0    2420
+2014.0    2451
+2015.0    2750
+Name: count, dtype: int64
+
+Records with no initiation year: 1
+Classification labels:
+classification
+Class II              14739
+Class I               12968
+Class III              1762
+Not Yet Classified        2
+Name: count, dtype: Int64
+
+Rows from 2012 onward: 29354
+Distinct events: 7869
+
+Product rows per event:
+count    7869.000000
+mean        3.730334
+std        13.325725
+min         1.000000
+25%         1.000000
+50%         1.000000
+75%         2.000000
+max       409.000000
+Name: count, dtype: float64
+
+Largest event has 409 product rows
+
+Event-level dataset shape: (7869, 30)
+
+     event_id recall_number  recall_year  products_in_event  \
+9475    61120   F-2127-2012       2012.0                  1   
+5530    62565   F-2298-2012       2012.0                  1   
+9918    63250   F-0121-2013       2012.0                  1   
+9111    63341   F-0517-2013       2012.0                  1   
+9092    61291   F-0114-2013       2012.0                  6   
+
+                                      reason_for_recall  
+9475  Incorrectly placed ingredient label for non-di...  
+5530  Atico International USA, Inc.  is recalling Ro...  
+9918  Dr Pepper/Seven Up, Inc. has initiated a recal...  
+9111  DAAKS International is recalling fenugreek bec...  
+9092  On 02/17/2012 Sunshine Peanut Company initiate...
+
+Events: 7869
+Unique event IDs: 7869
+Missing event IDs: 0
+Year range: 2012.0 to 2026.0

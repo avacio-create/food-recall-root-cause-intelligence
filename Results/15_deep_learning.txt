@@ -1,0 +1,86 @@
+Training stopped after 8 epochs.
+
+[1mModel: "functional_1"[0m
+
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃[1m [0m[1mLayer (type)       [0m[1m [0m┃[1m [0m[1mOutput Shape     [0m[1m [0m┃[1m [0m[1m   Param #[0m[1m [0m┃[1m [0m[1mConnected to     [0m[1m [0m┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ input_layer_1       │ ([38;5;45mNone[0m, [38;5;34m1[0m)         │          [38;5;34m0[0m │ -                 │
+│ ([38;5;33mInputLayer[0m)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ text_vectorization  │ ([38;5;45mNone[0m, [38;5;34m80[0m)        │          [38;5;34m0[0m │ input_layer_1[[38;5;34m0[0m]… │
+│ ([38;5;33mTextVectorization[0m) │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ embedding           │ ([38;5;45mNone[0m, [38;5;34m80[0m, [38;5;34m32[0m)    │    [38;5;34m256,000[0m │ text_vectorizati… │
+│ ([38;5;33mEmbedding[0m)         │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ input_layer_2       │ ([38;5;45mNone[0m, [38;5;34m17[0m)        │          [38;5;34m0[0m │ -                 │
+│ ([38;5;33mInputLayer[0m)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ global_average_poo… │ ([38;5;45mNone[0m, [38;5;34m32[0m)        │          [38;5;34m0[0m │ embedding[[38;5;34m0[0m][[38;5;34m0[0m]   │
+│ ([38;5;33mGlobalAveragePool…[0m │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_3 ([38;5;33mDense[0m)     │ ([38;5;45mNone[0m, [38;5;34m16[0m)        │        [38;5;34m288[0m │ input_layer_2[[38;5;34m0[0m]… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ concatenate         │ ([38;5;45mNone[0m, [38;5;34m48[0m)        │          [38;5;34m0[0m │ global_average_p… │
+│ ([38;5;33mConcatenate[0m)       │                   │            │ dense_3[[38;5;34m0[0m][[38;5;34m0[0m]     │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_4 ([38;5;33mDense[0m)     │ ([38;5;45mNone[0m, [38;5;34m32[0m)        │      [38;5;34m1,568[0m │ concatenate[[38;5;34m0[0m][[38;5;34m0[0m] │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_2 ([38;5;33mDropout[0m) │ ([38;5;45mNone[0m, [38;5;34m32[0m)        │          [38;5;34m0[0m │ dense_4[[38;5;34m0[0m][[38;5;34m0[0m]     │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_5 ([38;5;33mDense[0m)     │ ([38;5;45mNone[0m, [38;5;34m1[0m)         │         [38;5;34m33[0m │ dropout_2[[38;5;34m0[0m][[38;5;34m0[0m]   │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+
+[1m Total params: [0m[38;5;34m257,889[0m (1007.38 KB)
+
+[1m Trainable params: [0m[38;5;34m257,889[0m (1007.38 KB)
+
+[1m Non-trainable params: [0m[38;5;34m0[0m (0.00 B)
+
+Training stopped after 10 epochs.
+
+Neural Net (TF-IDF + features) trained on the unseen-firm split.
+
+Neural Net (Embedding + features) trained on the unseen-firm split.
+
+TIME SPLIT
+
+                               Model  ROC-AUC  PR-AUC  Accuracy  Precision  \
+0               Text only (baseline)    0.719   0.398     0.766      0.389   
+1                Logistic Regression    0.794   0.517     0.800      0.470   
+2                      Random Forest    0.800   0.505     0.794      0.458   
+3          Stacked Gradient Boosting    0.784   0.518     0.804      0.481   
+4     Neural Net (TF-IDF + features)    0.758   0.477     0.791      0.449   
+5  Neural Net (Embedding + features)    0.802   0.512     0.808      0.491   
+
+   Recall     F1  
+0   0.430  0.408  
+1   0.520  0.494  
+2   0.516  0.485  
+3   0.531  0.505  
+4   0.496  0.471  
+5   0.543  0.516
+
+UNSEEN-FIRM SPLIT
+
+                               Model  ROC-AUC  PR-AUC  Accuracy  Precision  \
+0               Text only (baseline)    0.706   0.408     0.756      0.405   
+1                Logistic Regression    0.762   0.463     0.771      0.441   
+2                      Random Forest    0.768   0.472     0.777      0.457   
+3          Stacked Gradient Boosting    0.766   0.467     0.782      0.468   
+4     Neural Net (TF-IDF + features)    0.754   0.450     0.779      0.462   
+5  Neural Net (Embedding + features)    0.751   0.439     0.773      0.447   
+
+   Recall     F1  
+0   0.403  0.404  
+1   0.439  0.440  
+2   0.460  0.458  
+3   0.466  0.467  
+4   0.460  0.461  
+5   0.445  0.446
+
+Time split        -> best machine learning PR-AUC: 0.518 | best deep learning PR-AUC: 0.512
+Unseen-firm split -> best machine learning PR-AUC: 0.472 | best deep learning PR-AUC: 0.45
+
+Deep learning did not beat machine learning on either split. With only a few thousand events, simple models are hard to beat.
